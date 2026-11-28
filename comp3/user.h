@@ -22,8 +22,10 @@ struct User {
     std::set<Gender> loveprefs;
     std::set<Gender> friendprefs;
     std::set<std::string> blocklist;
-    int year;
-    int age;
+    // Not every profile has a year or an age, so these stay empty (nullopt)
+    // when the field is missing, instead of holding an uninitialized value.
+    std::optional<int> year = std::nullopt;
+    std::optional<int> age = std::nullopt;
     int ageRange = -1;
     int seriousness = 2;
     std::string crush = "";

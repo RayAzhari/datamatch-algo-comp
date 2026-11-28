@@ -33,14 +33,16 @@ bool check_compatability(const User* u1, const User* u2) {
     }
 
     if (getcrushtype(u1, u2) != MUTUAL) {
-        // No freshman and senior matches allowed
-        if (abs(u1->year - u2->year) > 2) {
+        // No freshman and senior matches allowed. If either year is unknown
+        // the gap can't be measured, so this check doesn't apply.
+        if (u1->year && u2->year && abs(*u1->year - *u2->year) > 2) {
             return false;
         }
 
-        // Dealbreakers: age restriction
-        if (u1->ageRange > 0 || u2->ageRange > 0) {
-            int age_diff = abs(u1->age - u2->age);
+        // Dealbreakers: age restriction. Only enforced when both ages are
+        // known; an unknown age can't be compared.
+        if ((u1->ageRange > 0 || u2->ageRange > 0) && u1->age && u2->age) {
+            int age_diff = abs(*u1->age - *u2->age);
             if (u1->ageRange > 0 &&age_diff > u1->ageRange){
                 return false;
             }

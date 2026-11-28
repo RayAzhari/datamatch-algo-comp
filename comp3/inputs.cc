@@ -86,9 +86,9 @@ static void create_user_from_json(
 
     /* START Dealbreakers */
     if (private_info[uid].contains("age")) {
-        u.age = private_info[uid]["age"];
+        u.age = private_info[uid]["age"].get<int>();
     } else if (public_info[uid].contains("age")) {
-        u.age = public_info[uid]["age"];
+        u.age = public_info[uid]["age"].get<int>();
     }
 
     if (private_info[uid].contains("religion")) {
